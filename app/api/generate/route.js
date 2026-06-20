@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { callGemini, parseJsonResponse } from '../../../lib/geminiClient';
+import { callGroq, parseJsonResponse } from '../../../lib/groqClient';
 import { buildGeneratePrompt } from '../../../lib/prompts';
 import { rateLimit } from '../../../lib/rateLimiter';
 
@@ -53,12 +53,22 @@ export async function POST(request) {
     }
 
     try {
-      const prompt = buildGeneratePrompt(formData);
-      const text = await callGemini(prompt, { temperature: 0.7 });
+      // 🔥 Add randomness so every regenerate gives unique content
+      const randomSeed = Math.random().toString(36).slice(2, 8);
+      const prompt = buildGeneratePrompt(formData) + 
+        `\n\n[Variation ID: ${randomSeed}-${Date.now()}. IMPORTANT: Generate UNIQUE content with different word choices, fresh bullet structures, and creative variations on each generation while keeping facts accurate.]`;
+
+      const text = await callGroq(prompt, { 
+        temperature: 1.1,
+        maxTokens: 4096,
+        jsonMode: true,
+        topP: 0.95,
+      });
+      
       const resume = parseJsonResponse(text);
       return NextResponse.json({ success: true, resume });
     } catch (aiError) {
-      console.error('Gemini error, using fallback:', aiError.message);
+      console.error('Groq error, using fallback:', aiError.message);
 
       const resume = fallbackResume(formData);
       return NextResponse.json({

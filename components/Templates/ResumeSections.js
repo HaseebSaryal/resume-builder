@@ -1,7 +1,9 @@
 'use client';
-
+import { useAIImprove } from '../../hooks/useAIImprove';
 import { useResumeStore } from '../../store/resumeStore';
 import { getSkillName, formatDateRange } from './shared';
+import InlineEdit from '../Shared/InlineEdit';
+import { useInlineEdit } from '../../hooks/useInlineEdit';
 
 const SECTION_TITLES = {
   summary: 'Summary',
@@ -23,15 +25,30 @@ export function getVisibleSections(activeSections, hiddenSections) {
 }
 
 export function SummarySection({ summary, Block, accentColor }) {
+  const edit = useInlineEdit();
+  const ai = useAIImprove();
+  const getResumeData = useResumeStore((s) => s.getResumeData);
+  
   if (!summary) return null;
   return (
     <Block title={SECTION_TITLES.summary} color={accentColor}>
-      <p className="text-sm leading-relaxed text-zinc-700">{summary}</p>
+      <div className="text-sm leading-relaxed text-zinc-700">
+        <InlineEdit
+          value={summary}
+          onSave={(val) => edit.updateSummary(val)}
+          aiImprove={async (text) => await ai.improveSummary(text, getResumeData())}
+          multiline
+          placeholder="Write your professional summary..."
+        />
+      </div>
     </Block>
   );
 }
 
 export function ExperienceSection({ experiences, Block, accentColor }) {
+  const edit = useInlineEdit();
+  const ai = useAIImprove();
+  
   if (!experiences?.length) return null;
   return (
     <Block title={SECTION_TITLES.experience} color={accentColor}>
@@ -39,14 +56,37 @@ export function ExperienceSection({ experiences, Block, accentColor }) {
         <div key={exp.id} className="mb-4 no-break">
           <div className="flex justify-between items-start">
             <div>
-              <p className="font-semibold text-sm">{exp.title}</p>
-              <p className="text-xs" style={{ color: accentColor }}>{exp.company}</p>
+              <p className="font-semibold text-sm">
+                <InlineEdit
+                  value={exp.title}
+                  onSave={(val) => edit.updateExperienceField(exp.id, 'title', val)}
+                  placeholder="Job Title"
+                />
+              </p>
+              <p className="text-xs" style={{ color: accentColor }}>
+                <InlineEdit
+                  value={exp.company}
+                  onSave={(val) => edit.updateExperienceField(exp.id, 'company', val)}
+                  placeholder="Company"
+                />
+              </p>
             </div>
             <p className="text-xs text-zinc-500">{formatDateRange(exp)}</p>
           </div>
           <ul className="mt-2 space-y-1">
             {(exp.bullets || []).filter(Boolean).map((b, i) => (
-              <li key={i} className="text-xs list-disc ml-4 text-zinc-700">{b}</li>
+              <li key={i} className="text-xs list-disc ml-4 text-zinc-700">
+                <InlineEdit
+                  value={b}
+                  onSave={(val) => edit.updateExperienceBullet(exp.id, i, val)}
+                  aiImprove={async (text) => await ai.improveBullet(text, {
+                    title: exp.title,
+                    company: exp.company,
+                  })}
+                  multiline
+                  placeholder="Add achievement..."
+                />
+              </li>
             ))}
             {exp.description && !exp.bullets?.filter(Boolean).length && (
               <li className="text-xs list-disc ml-4 text-zinc-700">{exp.description}</li>
@@ -59,14 +99,45 @@ export function ExperienceSection({ experiences, Block, accentColor }) {
 }
 
 export function EducationSection({ education, Block, accentColor }) {
+  const edit = useInlineEdit();
   if (!education?.length) return null;
   return (
     <Block title={SECTION_TITLES.education} color={accentColor}>
       {education.map((e) => (
         <div key={e.id} className="mb-2 text-sm no-break">
-          <p className="font-semibold">{e.institution}</p>
-          <p>{e.degreeType} in {e.field}</p>
-          <p className="text-xs text-zinc-500">{e.startYear} – {e.endYear}</p>
+          <p className="font-semibold">
+            <InlineEdit
+              value={e.institution}
+              onSave={(val) => edit.updateEducationField(e.id, 'institution', val)}
+              placeholder="Institution"
+            />
+          </p>
+          <p>
+            <InlineEdit
+              value={e.degreeType}
+              onSave={(val) => edit.updateEducationField(e.id, 'degreeType', val)}
+              placeholder="Degree"
+            />
+            {' in '}
+            <InlineEdit
+              value={e.field}
+              onSave={(val) => edit.updateEducationField(e.id, 'field', val)}
+              placeholder="Field"
+            />
+          </p>
+          <p className="text-xs text-zinc-500">
+            <InlineEdit
+              value={e.startYear}
+              onSave={(val) => edit.updateEducationField(e.id, 'startYear', val)}
+              placeholder="Start"
+            />
+            {' – '}
+            <InlineEdit
+              value={e.endYear}
+              onSave={(val) => edit.updateEducationField(e.id, 'endYear', val)}
+              placeholder="End"
+            />
+          </p>
         </div>
       ))}
     </Block>
@@ -122,13 +193,30 @@ export function SkillsSection({ skills, Block, accentColor, compact = false }) {
 }
 
 export function ProjectsSection({ projects, Block, accentColor }) {
+  const edit = useInlineEdit();
+  const ai = useAIImprove();
+  
   if (!projects?.length) return null;
   return (
     <Block title={SECTION_TITLES.projects} color={accentColor}>
       {projects.map((p) => (
         <div key={p.id} className="mb-3 no-break">
-          <p className="font-semibold text-sm">{p.name}</p>
-          <p className="text-xs text-zinc-600">{p.description}</p>
+          <p className="font-semibold text-sm">
+            <InlineEdit
+              value={p.name}
+              onSave={(val) => edit.updateProjectField(p.id, 'name', val)}
+              placeholder="Project Name"
+            />
+          </p>
+          <p className="text-xs text-zinc-600">
+            <InlineEdit
+              value={p.description}
+              onSave={(val) => edit.updateProjectField(p.id, 'description', val)}
+              aiImprove={async (text) => await ai.improveText(text, `Project: ${p.name}`)}
+              multiline
+              placeholder="Project description..."
+            />
+          </p>
           {p.technologies?.length > 0 && (
             <p className="text-xs text-zinc-400 mt-1">{p.technologies.join(' · ')}</p>
           )}

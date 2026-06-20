@@ -1,10 +1,17 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { useResumeStore } from '../../store/resumeStore';
 
 export default function ResumeProgress() {
+  const [mounted, setMounted] = useState(false);
   const getCompletionPercentage = useResumeStore((s) => s.getCompletionPercentage);
-  const pct = getCompletionPercentage();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const pct = mounted ? getCompletionPercentage() : 0;
 
   return (
     <div className="flex items-center gap-2 min-w-[100px]">
@@ -14,7 +21,9 @@ export default function ResumeProgress() {
           style={{ width: `${pct}%` }}
         />
       </div>
-      <span className="text-xs text-zinc-500 whitespace-nowrap">{pct}%</span>
+      <span className="text-xs text-zinc-500 whitespace-nowrap" suppressHydrationWarning>
+        {pct}%
+      </span>
     </div>
   );
 }

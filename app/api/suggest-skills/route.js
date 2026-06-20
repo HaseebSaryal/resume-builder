@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { callGemini, parseJsonResponse } from '../../../lib/geminiClient';
+import { callGroq, parseJsonResponse } from '../../../lib/groqClient';
 import { buildSkillsSuggestPrompt } from '../../../lib/prompts';
 import { rateLimit } from '../../../lib/rateLimiter';
 import { getCached, setCache } from '../../../lib/aiCache';
@@ -40,7 +40,7 @@ export async function POST(request) {
 
     try {
       const prompt = buildSkillsSuggestPrompt(jobTitle, industry);
-      const text = await callGemini(prompt, { temperature: 0.5, maxTokens: 1024 });
+      const text = await callGroq(prompt, { temperature: 0.5, maxTokens: 1024 });
       const skills = parseJsonResponse(text);
       setCache(cacheKey, skills);
       return NextResponse.json({ success: true, skills });

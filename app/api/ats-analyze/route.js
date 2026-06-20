@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { callGemini, parseJsonResponse } from '../../../lib/geminiClient';
+import { callGroq, parseJsonResponse } from '../../../lib/groqClient';
 import { buildATSSuggestionsPrompt } from '../../../lib/prompts';
 import { analyzeATS } from '../../../lib/atsAnalyzer';
 import { rateLimit } from '../../../lib/rateLimiter';
@@ -24,7 +24,7 @@ export async function POST(request) {
     if (includeAiSuggestions) {
       try {
         const prompt = buildATSSuggestionsPrompt(resumeData, analysis, jobDescription);
-        const text = await callGemini(prompt, { temperature: 0.5, maxTokens: 1024 });
+        const text = await callGroq(prompt, { temperature: 0.5, maxTokens: 1024 });
         const aiResult = parseJsonResponse(text);
         if (aiResult.suggestions?.length) {
           analysis.suggestions = [

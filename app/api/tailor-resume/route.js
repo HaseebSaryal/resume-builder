@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { callGemini, parseJsonResponse } from '../../../lib/geminiClient';
+import { callGroq, parseJsonResponse } from '../../../lib/groqClient';
 import { buildTailorResumePrompt } from '../../../lib/prompts';
 import { analyzeATS } from '../../../lib/atsAnalyzer';
 import { rateLimit } from '../../../lib/rateLimiter';
@@ -24,7 +24,7 @@ export async function POST(request) {
 
     try {
       const prompt = buildTailorResumePrompt(resumeData, jobDescription, missingKeywords);
-      const text = await callGemini(prompt, { temperature: 0.5, maxTokens: 4096 });
+      const text = await callGroq(prompt, { temperature: 0.5, maxTokens: 4096 });
       const tailored = parseJsonResponse(text);
       return NextResponse.json({ success: true, tailored });
     } catch (aiError) {

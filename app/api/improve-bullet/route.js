@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { callGemini } from '../../../lib/geminiClient';
+import { callGroq } from '../../../lib/groqClient';
 import { buildBulletImprovePrompt } from '../../../lib/prompts';
 import { rateLimit } from '../../../lib/rateLimiter';
 
@@ -21,7 +21,7 @@ export async function POST(request) {
 
     try {
       const prompt = buildBulletImprovePrompt(bullet, title || '', company || '');
-      const improved = await callGemini(prompt, { temperature: 0.5, maxTokens: 256 });
+      const improved = await callGroq(prompt, { temperature: 0.5, maxTokens: 256 });
       return NextResponse.json({ success: true, bullet: improved.replace(/^["']|["']$/g, '') });
     } catch (aiError) {
       const improved = bullet

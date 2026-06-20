@@ -570,6 +570,55 @@ export const useResumeStore = create(
         });
       },
 
+     applySmartResume: (data) => {
+  get().pushHistory();
+  set((s) => {
+    // 🔥 Dynamically activeSections build karo based on AI response
+    const newActiveSections = ['summary', 'experience', 'education', 'skills'];
+    
+    // Agar projects hain to add karo
+    if (data.projects?.length > 0) {
+      newActiveSections.push('projects');
+    }
+    
+    // Agar certifications hain to add karo
+    if (data.certifications?.length > 0) {
+      newActiveSections.push('certifications');
+    }
+    
+    // Agar languages hain to add karo
+    if (data.languages?.length > 0) {
+      newActiveSections.push('languages');
+    }
+    
+    // Agar awards hain to add karo
+    if (data.awards?.length > 0) {
+      newActiveSections.push('awards');
+    }
+    
+    return {
+      personalInfo: { 
+        ...s.personalInfo, 
+        ...(data.personalInfo || {}) 
+      },
+      summary: data.summary || s.summary,
+      targetRole: data.targetRole || s.targetRole,
+      experienceLevel: data.experienceLevel || s.experienceLevel,
+      industry: data.industry || s.industry,
+      experiences: data.experiences?.length ? data.experiences : s.experiences,
+      education: data.education?.length ? data.education : s.education,
+      skills: data.skills || s.skills,
+      projects: data.projects?.length ? data.projects : s.projects,
+      certifications: data.certifications?.length ? data.certifications : s.certifications,
+      languages: data.languages?.length ? data.languages : s.languages,
+      awards: data.awards?.length ? data.awards : s.awards,
+      // 🔥 YEH IMPORTANT LINE HAI
+      activeSections: [...new Set([...s.activeSections, ...newActiveSections])],
+      activeStep: 6,
+    };
+  });
+},
+
       getResumeData: () => {
         const s = get();
         return {

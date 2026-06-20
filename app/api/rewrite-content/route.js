@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { callGemini } from '../../../lib/geminiClient';
+import { callGroq } from '../../../lib/groqClient';
 import { buildAchievementRewritePrompt } from '../../../lib/prompts';
 import { rateLimit } from '../../../lib/rateLimiter';
 
@@ -20,7 +20,7 @@ export async function POST(request) {
 
     try {
       const prompt = `${buildAchievementRewritePrompt(text, context)}\nTone: ${tone}, confident, and ATS-friendly.`;
-      const improved = await callGemini(prompt, { temperature: 0.5, maxTokens: 512 });
+      const improved = await callGroq(prompt, { temperature: 0.5, maxTokens: 512 });
       return NextResponse.json({
         success: true,
         text: improved.replace(/^["']|["']$/g, '').trim(),

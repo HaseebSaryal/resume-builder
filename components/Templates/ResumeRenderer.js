@@ -11,6 +11,7 @@ import TemplateExecutive from './TemplateExecutive';
 import { AnimatePresence, motion } from 'framer-motion';
 
 const TEMPLATES = {
+  // Original 7 templates
   modern: TemplateModern,
   classic: TemplateClassic,
   minimal: TemplateMinimal,
@@ -18,6 +19,15 @@ const TEMPLATES = {
   creative: TemplateCreative,
   tech: TemplateTech,
   executive: TemplateExecutive,
+  
+  // 🔥 New templates (mapped to existing similar styles)
+  corporate: TemplateProfessional,
+  elegant: TemplateModern,
+  compact: TemplateMinimal,
+  bold: TemplateCreative,
+  stylish: TemplateCreative,
+  developer: TemplateTech,
+  academic: TemplateClassic,
 };
 
 export default function ResumeRenderer({ id = 'resume-preview-content' }) {

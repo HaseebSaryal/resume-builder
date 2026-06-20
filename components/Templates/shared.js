@@ -1,33 +1,60 @@
+import { FONTS } from '../../lib/templateConfig';
+
+// 🔥 NEW: For multi-font support
+export function getFontStack(fontFamily) {
+  const font = FONTS.find((f) => f.id === fontFamily);
+  return font ? font.stack : 'Inter, sans-serif';
+}
+
+// 🔥 KEEP: For backward compatibility
+export function getFontClass(fontFamily) {
+  return '';
+}
+
 export function getSkillName(skill) {
   return typeof skill === 'string' ? skill : skill?.name || '';
 }
 
-export function getSkillLevel(skill) {
-  return typeof skill === 'object' ? skill?.level : null;
+export function formatDateRange(item) {
+  const start = [item.startMonth, item.startYear].filter(Boolean).join(' ');
+  const end = item.current
+    ? 'Present'
+    : [item.endMonth, item.endYear].filter(Boolean).join(' ');
+  if (!start && !end) return '';
+  return `${start}${start && end ? ' – ' : ''}${end}`;
 }
 
-export function formatDate(month, year) {
-  if (!year) return '';
-  return month ? `${month} ${year}` : year;
-}
+// 🔥 ADD BACK: Language proficiency levels
+export const PROFICIENCY_LEVELS = [
+  'Native',
+  'Fluent',
+  'Advanced',
+  'Intermediate',
+  'Basic',
+];
 
-export function formatDateRange(exp) {
-  const start = formatDate(exp.startMonth, exp.startYear);
-  const end = exp.current ? 'Present' : formatDate(exp.endMonth, exp.endYear);
-  if (!start) return end;
-  return `${start} – ${end}`;
-}
+// 🔥 ADD BACK: Skill levels (common usage)
+export const SKILL_LEVELS = [
+  'Expert',
+  'Advanced',
+  'Intermediate',
+  'Beginner',
+];
 
-export const PROFICIENCY_LEVELS = {
-  Native: 5,
-  Fluent: 4,
-  Advanced: 3,
-  Intermediate: 2,
-  Basic: 1,
-};
+// 🔥 ADD BACK: Employment types
+export const EMPLOYMENT_TYPES = [
+  'Full-time',
+  'Part-time',
+  'Contract',
+  'Freelance',
+  'Internship',
+  'Volunteer',
+];
 
-export function getFontClass(fontFamily) {
-  if (fontFamily === 'georgia') return 'font-georgia';
-  if (fontFamily === 'mono') return 'font-mono';
-  return 'font-inter';
-}
+// 🔥 ADD BACK: Degree types
+export const DEGREE_TYPES = [
+  'BS', 'BA', 'BBA', 'BSc', 'BFA',
+  'MS', 'MA', 'MBA', 'MSc', 'MFA',
+  'PhD', 'MD', 'JD',
+  'Associate', 'Diploma', 'Certificate',
+];

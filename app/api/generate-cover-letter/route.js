@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { callGemini, parseJsonResponse } from '../../../lib/geminiClient';
+import { callGroq, parseJsonResponse } from '../../../lib/groqClient';
 import { buildCoverLetterPrompt } from '../../../lib/prompts';
 import { rateLimit } from '../../../lib/rateLimiter';
 import { getCached, setCache } from '../../../lib/aiCache';
@@ -45,7 +45,7 @@ export async function POST(request) {
 
     try {
       const prompt = buildCoverLetterPrompt(resumeData, options);
-      const text = await callGemini(prompt, { temperature: 0.7, maxTokens: 2048 });
+      const text = await callGroq(prompt, { temperature: 0.7, maxTokens: 2048 });
       const letter = parseJsonResponse(text);
       letter.fullName = resumeData.personalInfo.fullName;
       setCache(cacheKey, letter);

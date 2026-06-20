@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { callGemini, parseJsonResponse } from '../../../lib/geminiClient';
+import { callGroq, parseJsonResponse } from '../../../lib/groqClient';
 import { buildBulletsGeneratePrompt } from '../../../lib/prompts';
 import { rateLimit } from '../../../lib/rateLimiter';
 

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { callGemini, parseJsonResponse } from '../../../lib/geminiClient';
+import { callGroq, parseJsonResponse } from '../../../lib/groqClient';
 import { buildJobMatchPrompt } from '../../../lib/prompts';
 import { analyzeATS } from '../../../lib/atsAnalyzer';
 import { rateLimit } from '../../../lib/rateLimiter';
@@ -45,7 +45,7 @@ export async function POST(request) {
 
     try {
       const prompt = buildJobMatchPrompt(resumeData, jobDescription);
-      const text = await callGemini(prompt, { temperature: 0.4, maxTokens: 4096 });
+      const text = await callGroq(prompt, { temperature: 0.4, maxTokens: 4096 });
       const match = parseJsonResponse(text);
       setCache(cacheKey, match);
       return NextResponse.json({ success: true, match });

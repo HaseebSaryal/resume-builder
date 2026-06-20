@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { callGemini } from '../../../lib/geminiClient';
+import { callGroq } from '../../../lib/groqClient';
 import { buildSummaryPrompt } from '../../../lib/prompts';
 import { rateLimit } from '../../../lib/rateLimiter';
 import { getCached, setCache } from '../../../lib/aiCache';
@@ -23,7 +23,7 @@ export async function POST(request) {
 
     try {
       const prompt = buildSummaryPrompt(resumeData);
-      const summary = await callGemini(prompt, { temperature: 0.6, maxTokens: 512 });
+      const summary = await callGroq(prompt, { temperature: 0.6, maxTokens: 512 });
       const cleaned = summary.replace(/^["']|["']$/g, '').trim();
       setCache(cacheKey, cleaned);
       return NextResponse.json({ success: true, summary: cleaned });

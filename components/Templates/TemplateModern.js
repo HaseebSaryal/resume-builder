@@ -1,7 +1,7 @@
 'use client';
 
 import { useResumeStore } from '../../store/resumeStore';
-import { getFontClass } from './shared';
+import { getFontStack } from './shared';
 import {
   OrderedSections,
   SIDEBAR_SECTIONS,
@@ -70,7 +70,6 @@ export default function TemplateModern({
   activeSections = ['summary', 'experience', 'education', 'skills'],
 }) {
   const data = useResumeStore();
-  const font = getFontClass(fontFamily);
   const visible = getVisibleSections(activeSections, hiddenSections);
   const sidebarOrder = visible.filter((s) => SIDEBAR_SECTIONS.includes(s));
 
@@ -90,15 +89,8 @@ export default function TemplateModern({
 
   return (
     <div
-      className={`w-[210mm] min-h-[297mm] bg-white text-zinc-800 text-sm ${font}`}
-      style={{
-        fontFamily:
-          fontFamily === 'georgia'
-            ? 'Georgia, serif'
-            : fontFamily === 'mono'
-              ? 'JetBrains Mono, monospace'
-              : 'Inter, sans-serif',
-      }}
+      className="w-[210mm] min-h-[297mm] bg-white text-zinc-800 text-sm"
+      style={{ fontFamily: getFontStack(fontFamily) }}
     >
       <header className="px-8 py-6 text-white no-break" style={{ backgroundColor: accentColor }}>
         <h1 className="text-2xl font-bold">{data.personalInfo.fullName || 'Your Name'}</h1>
