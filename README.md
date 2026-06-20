@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# AI Resume Builder
 
-## Getting Started
+Build ATS-friendly resumes with AI or manually. Powered by Next.js 15, Gemini AI, and 6 professional templates.
 
-First, run the development server:
+## Features
+
+- **AI Mode** — Fill a 6-step form, Gemini generates professional resume content
+- **Manual Mode** — Drag & drop 13+ sections, full control
+- **6 Templates** — Modern, Minimal, Professional, Creative, Tech, Executive
+- **PDF Export** — High-quality A4 PDF download
+- **Dark Mode** — Comfortable editing experience
+
+## Setup
 
 ```bash
+npm install
+cp .env.example .env.local
+# Add your GEMINI_API_KEY to .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js 15 (App Router, JavaScript)
+- Tailwind CSS v4
+- Gemini API
+- Zustand, Framer Motion, @dnd-kit, html2pdf.js, Lucide React, next-themes
 
-## Learn More
+## Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Description |
+|----------|-------------|
+| `GEMINI_API_KEY` | Google Gemini API key (server-side only) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Without an API key, the app falls back to formatting your input data without AI enhancement.
